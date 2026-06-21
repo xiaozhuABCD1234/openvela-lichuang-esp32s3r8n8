@@ -47,7 +47,11 @@
 
 /* GPIO pins used by the GPIO Subsystem */
 
-#define BOARD_NGPIOOUT    1 /* Amount of GPIO Output pins - GPIO48 (LED) */
+/* Total 24 GPIOs registered as /dev/gpioN:
+ *   GPIO48 (LED) + left GPIO01,04-14 + right GPIO15-18,21,38-42,47
+ */
+
+#define BOARD_NGPIOOUT    24
 #define BOARD_NGPIOIN     0
 #define BOARD_NGPIOINT    0
 

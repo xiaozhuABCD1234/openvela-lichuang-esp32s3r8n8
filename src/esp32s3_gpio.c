@@ -44,9 +44,13 @@
  * Pre-processor Definitions
  ****************************************************************************/
 
-/* Output pins. GPIO48 is the board LED. */
-
-#define GPIO_OUT1    48
+/* Output pins.
+ *
+ * Registered GPIOs (24 pins):
+ *   GPIO48 (board LED)
+ *   Left side:  GPIO01, GPIO04-14 (excl. 02,03 strapping)
+ *   Right side: GPIO15-18, GPIO21, GPIO38-42, GPIO47
+ */
 
 /****************************************************************************
  * Private Types
@@ -84,7 +88,12 @@ static const struct gpio_operations_s gpout_ops =
 
 static const uint32_t g_gpiooutputs[BOARD_NGPIOOUT] =
 {
-  GPIO_OUT1
+  /* 0:  Board LED */
+  48,
+  /* 1-12:  Left side pins */
+   1,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14,
+  /* 13-23:  Right side pins */
+  15, 16, 17, 18, 21, 38, 39, 40, 41, 42, 47,
 };
 
 static struct esp32s3gpio_dev_s g_gpout[BOARD_NGPIOOUT];
