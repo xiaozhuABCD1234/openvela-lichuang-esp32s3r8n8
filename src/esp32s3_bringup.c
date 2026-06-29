@@ -223,6 +223,16 @@ int esp32s3_bringup(void)
     }
 #endif
 
+#ifdef CONFIG_ESP32S3_LEDC
+  /* Configure LEDC PWM */
+
+  ret = esp32s3_pwm_setup();
+  if (ret < 0)
+    {
+      syslog(LOG_ERR, "ERROR: esp32s3_pwm_setup failed: %d\n", ret);
+    }
+#endif
+
 #ifdef CONFIG_ESP32S3_EYE_LCD
 
 #ifdef CONFIG_VIDEO_FB
