@@ -112,3 +112,8 @@ filenametags
 build/
 sdkconfig
 sdkconfig.old
+
+# ---------------------------------------------------------------------------
+# Nested git repositories (local dependencies)
+# ---------------------------------------------------------------------------
+chips/esp32p4/esp-hal-3rdparty/
