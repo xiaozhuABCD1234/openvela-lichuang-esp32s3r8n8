@@ -158,7 +158,12 @@ screen /dev/ttyACM0 115200
 | 1kHz     | 75%        | 1.00kHz  | 95%        | 2.4V  | ±0%      |
 | 5kHz     | 50%        | 5.00kHz  | 52.5%      | 2.4V  | ±0%      |
 
-> 完整测试数据与示波器截图见 [PWM 测试报告](pwm.md)。
+![PWM 1kHz 25%](doc/imgs/pwm/pwm_1khz_25pct.jpg)
+![PWM 1kHz 50%](doc/imgs/pwm/pwm_1khz_50pct.jpg)
+![PWM 1kHz 75%](doc/imgs/pwm/pwm_1khz_75pct.jpg)
+![PWM 5kHz 50%](doc/imgs/pwm/pwm_5khz_50pct.jpg)
+
+> 完整测试数据见 [PWM 测试报告](pwm.md)。
 
 ---
 

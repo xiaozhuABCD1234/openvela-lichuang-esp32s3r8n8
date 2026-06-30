@@ -384,7 +384,7 @@ nsh> pwm -p /dev/pwm0 -f 1000 -d 75 -t 5    # 占空比 75%（LED 更亮）
 nsh> pwm -p /dev/pwm0 -f 1000 -d 25 -t 5    # 占空比 25%（LED 更暗）
 ```
 
-> 测试设备：Rigol DS2302A，详见 [PWM 测试报告](../../../pwm.md)。
+> 测试设备：Rigol DS2302A，完整数据见 [PWM 测试报告](../../../pwm.md)。
 
 | 设置频率 | 设置占空比 | 实测频率 | 实测占空比 | Vpp   | 频率偏差 |
 | -------- | ---------- | -------- | ---------- | ----- | -------- |
@@ -392,6 +392,11 @@ nsh> pwm -p /dev/pwm0 -f 1000 -d 25 -t 5    # 占空比 25%（LED 更暗）
 | 1kHz     | 50%        | 1.00kHz  | 55%        | 2.4V  | ±0%      |
 | 1kHz     | 75%        | 1.00kHz  | 95%        | 2.4V  | ±0%      |
 | 5kHz     | 50%        | 5.00kHz  | 52.5%      | 2.4V  | ±0%      |
+
+![PWM 1kHz 25%](../../../doc/imgs/pwm/pwm_1khz_25pct.jpg)
+![PWM 1kHz 50%](../../../doc/imgs/pwm/pwm_1khz_50pct.jpg)
+![PWM 1kHz 75%](../../../doc/imgs/pwm/pwm_1khz_75pct.jpg)
+![PWM 5kHz 50%](../../../doc/imgs/pwm/pwm_5khz_50pct.jpg)
 
 ### 5.3 RTC 实时时钟
 
