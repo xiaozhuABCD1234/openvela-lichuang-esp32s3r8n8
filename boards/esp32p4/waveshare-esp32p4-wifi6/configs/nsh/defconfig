@@ -9,11 +9,11 @@
 # CONFIG_NSH_CMDOPT_HEXDUMP is not set
 CONFIG_ARCH="risc-v"
 CONFIG_ARCH_BOARD_CUSTOM=y
-CONFIG_ARCH_BOARD_CUSTOM_DIR="../vendor/waveshare-esp32p4-wifi6/boards/esp32p4/waveshare-esp32p4-wifi6"
+CONFIG_ARCH_BOARD_CUSTOM_DIR="../vendor/openvela-esp/boards/esp32p4/waveshare-esp32p4-wifi6"
 CONFIG_ARCH_BOARD_CUSTOM_DIR_RELPATH=y
 CONFIG_ARCH_BOARD_CUSTOM_NAME="waveshare-esp32p4-wifi6"
 CONFIG_ARCH_CHIP_CUSTOM=y
-CONFIG_ARCH_CHIP_CUSTOM_DIR="../vendor/waveshare-esp32p4-wifi6/chips/esp32p4"
+CONFIG_ARCH_CHIP_CUSTOM_DIR="../vendor/openvela-esp/chips/esp32p4"
 CONFIG_ARCH_CHIP_CUSTOM_DIR_RELPATH=y
 CONFIG_ARCH_CHIP_CUSTOM_NAME=""
 CONFIG_ARCH_CHIP_ESP32P4=y
