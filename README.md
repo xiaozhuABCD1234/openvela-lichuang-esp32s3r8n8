@@ -4,7 +4,7 @@
 >
 > 赛题：将 openvela 完整移植到一款新的开发板
 >
-> 维护单位：小米集团 | 赛题维护人：闫星宇 | v-yanxingyu@xiaomi.com
+> 维护单位：小米集团 | 赛题维护人：闫星宇 | <v-yanxingyu@xiaomi.com>
 
 ---
 
@@ -14,41 +14,19 @@
 
 ### 1.1 硬件规格
 
-| 项目   | 参数                          |
-| ------ | ----------------------------- |
-| SoC    | ESP32-S3 (Xtensa LX7 双核)    |
-| Flash  | 16MB (Quad SPI)               |
-| PSRAM  | 8MB (Octal SPI)               |
-| USB    | USB Serial/JTAG（内置）       |
-| LED    | GPIO48（用户 LED）            |
-| GPIO   | 引出 24 个可用 IO             |
+| 项目  | 参数                       |
+| ----- | -------------------------- |
+| SoC   | ESP32-S3 (Xtensa LX7 双核) |
+| Flash | 16MB (Quad SPI)            |
+| PSRAM | 8MB (Octal SPI)            |
+| USB   | USB Serial/JTAG（内置）    |
+| LED   | GPIO48（用户 LED）         |
+| GPIO  | 引出 24 个可用 IO          |
 
 ### 1.2 开发板照片
 
 <!-- TODO: 插入开发板正面、背面照片 -->
-> 📷 *开发板照片待补充*
-
----
-
-## 2. 系统架构
-
-```
-┌─────────────────────────────────────────┐
-│              NSH Shell / Apps            │
-├─────────────────────────────────────────┤
-│  FS (LittleFS)  │  Network (Wi-Fi/TCP)   │
-├─────────────────────────────────────────┤
-│  Scheduler (FIFO / RR)  │  IPC (Sem /   │
-│                          │   MQ / SHM)   │
-├─────────────────────────────────────────┤
-│  Drivers: GPIO, UART, Timer, PWM, RTC,  │
-│           SPI Flash, Wi-Fi, I2C          │
-├─────────────────────────────────────────┤
-│  Arch: xtensa/lx7  │  HAL: ESP32-S3     │
-├─────────────────────────────────────────┤
-│  Bootloader → openvela Kernel           │
-└─────────────────────────────────────────┘
-```
+![开发板照片](doc/imgs/开发板照片.png)
 
 ---
 
@@ -77,11 +55,11 @@ screen /dev/ttyACM0 115200
 
 ### 配置说明
 
-| 配置     | 构建命令                                                                                          | 用途                                     |
-| -------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| **nsh**  | `./build.sh vendor/openvela-esp/boards/esp32s3/lichuang-esp32s3r8n8/configs/nsh/ -j8`             | 最小 NSH shell，串口调试                 |
-| **test** | `./build.sh vendor/openvela-esp/boards/esp32s3/lichuang-esp32s3r8n8/configs/test/ -j8`            | 全功能验证（调度/FS/Timer/PWM/RTC/PM）   |
-| **wifi** | `./build.sh vendor/openvela-esp/boards/esp32s3/lichuang-esp32s3r8n8/configs/wifi/ -j8`            | Wi-Fi Station + TCP/IP + DHCP            |
+| 配置     | 构建命令                                                                               | 用途                                   |
+| -------- | -------------------------------------------------------------------------------------- | -------------------------------------- |
+| **nsh**  | `./build.sh vendor/openvela-esp/boards/esp32s3/lichuang-esp32s3r8n8/configs/nsh/ -j8`  | 最小 NSH shell，串口调试               |
+| **test** | `./build.sh vendor/openvela-esp/boards/esp32s3/lichuang-esp32s3r8n8/configs/test/ -j8` | 全功能验证（调度/FS/Timer/PWM/RTC/PM） |
+| **wifi** | `./build.sh vendor/openvela-esp/boards/esp32s3/lichuang-esp32s3r8n8/configs/wifi/ -j8` | Wi-Fi Station + TCP/IP + DHCP          |
 
 ---
 
@@ -89,60 +67,52 @@ screen /dev/ttyACM0 115200
 
 ### 阶段一：系统启动与基础驱动 ✅
 
-| 序号 | 项目             | 要求                         | 状态 | 说明                        |
-| ---- | ---------------- | ---------------------------- | ---- | --------------------------- |
-| 1.1  | 内核启动         | 串口输出启动日志，进入 NSH   | ✅    | USB Serial/JTAG 控制台      |
-| 1.2  | UART 驱动        | 控制台交互                   | ✅    | USB CDC-ACM，115200 波特率  |
-| 1.3  | GPIO 驱动        | LED 控制                     | ✅    | GPIO48，24 路 IO 可导出     |
-| 1.4  | 定时器驱动       | 系统时钟节拍正常             | ✅    | SysTick + Timer0            |
-| 1.5  | 中断控制器       | 正确配置，系统响应正常       | ✅    | Xtensa 中断矩阵             |
+| 序号 | 项目       | 要求                       | 状态 | 说明                       |
+| ---- | ---------- | -------------------------- | ---- | -------------------------- |
+| 1.1  | 内核启动   | 串口输出启动日志，进入 NSH | ✅    | USB Serial/JTAG 控制台     |
+| 1.2  | UART 驱动  | 控制台交互                 | ✅    | USB CDC-ACM，115200 波特率 |
+| 1.3  | GPIO 驱动  | LED 控制                   | ✅    | GPIO48，24 路 IO 可导出    |
+| 1.4  | 定时器驱动 | 系统时钟节拍正常           | ✅    | SysTick + Timer0           |
+| 1.5  | 中断控制器 | 正确配置，系统响应正常     | ✅    | Xtensa 中断矩阵            |
 
 **阶段一启动日志：**
 
-```
-<!-- TODO: 截图或粘贴完整的启动日志 -->
-```
+![启动日志](doc/imgs/启动日志.png)
 
 <!-- TODO: 插入阶段一演示视频链接 -->
 
 ### 阶段二：核心子系统验证 ✅
 
-| 序号 | 项目             | 要求                                      | 状态 | 说明                                  |
-| ---- | ---------------- | ----------------------------------------- | ---- | ------------------------------------- |
-| 2.1  | 多任务调度       | FIFO/RR 调度策略正确，任务切换正常        | ✅    | OSTest 全项目通过                     |
-| 2.2  | 文件系统         | Flash 分区，挂载 LittleFS，读写测试       | ✅    | SPI Flash 1MB 分区，自动挂载          |
-| 2.3  | 定时器与中断     | 软件定时器精度测试，中断响应延迟测试      | ✅    | /dev/timer0，1s 间隔，20 样本         |
-| 2.4  | IPC 机制         | 信号量、消息队列、共享内存等至少 2 种     | ✅    | Sem + MQ + SHM + CV + Barrier 全部    |
+| 序号 | 项目         | 要求                                  | 状态 | 说明                               |
+| ---- | ------------ | ------------------------------------- | ---- | ---------------------------------- |
+| 2.1  | 多任务调度   | FIFO/RR 调度策略正确，任务切换正常    | ✅    | OSTest 全项目通过                  |
+| 2.2  | 文件系统     | Flash 分区，挂载 LittleFS，读写测试   | ✅    | SPI Flash 1MB 分区，自动挂载       |
+| 2.3  | 定时器与中断 | 软件定时器精度测试，中断响应延迟测试  | ✅    | /dev/timer0，1s 间隔，20 样本      |
+| 2.4  | IPC 机制     | 信号量、消息队列、共享内存等至少 2 种 | ✅    | Sem + MQ + SHM + CV + Barrier 全部 |
 
 **OSTest 测试结果：**
 
-```
-<!-- TODO: 截图或粘贴 OSTest 完整输出 -->
-```
+![OSTest测试结果](doc/imgs/ostest测试结果.png)
 
 **文件系统测试结果：**
 
-```
-<!-- TODO: 截图或粘贴 mount / cat / ls 输出 -->
-```
+![文件系统测试结果](doc/imgs/文件系统测试结果.png)
 
 **定时器精度测试结果：**
 
-```
-<!-- TODO: 截图或粘贴 timer 命令输出 -->
-```
+![定时器精度测试结果](doc/imgs/定时器精度测试结果.png)
 
 <!-- TODO: 插入阶段二演示视频链接 -->
 
 ### 阶段三：扩展能力适配 ✅（完成 5 项）
 
-| 序号 | 项目             | 要求                         | 状态 | 说明                              |
-| ---- | ---------------- | ---------------------------- | ---- | --------------------------------- |
-| 3.1  | 网络通信         | Wi-Fi 驱动，能 ping 通外部   | ✅    | Station 模式，DHCP，ping 8.8.8.8  |
-| 3.2  | PWM 驱动         | LED 亮度调节 / 舵机控制      | ✅    | LEDC 控制器，/dev/pwm0             |
-| 3.3  | RTC 实时时钟     | 关机重启后时间不丢失（需 VBAT） | ✅    | 读写正常，断电保持需外接电池      |
-| 3.4  | 电源管理         | 至少一种低功耗模式           | ✅    | Light Sleep（PM_STANDBY），RAM 保持 |
-| 3.5  | 共享内存         | IPC 扩展验证                 | ✅    | SHM 读写验证通过                   |
+| 序号 | 项目         | 要求                            | 状态 | 说明                                |
+| ---- | ------------ | ------------------------------- | ---- | ----------------------------------- |
+| 3.1  | 网络通信     | Wi-Fi 驱动，能 ping 通外部      | ✅    | Station 模式，DHCP，ping 8.8.8.8    |
+| 3.2  | PWM 驱动     | LED 亮度调节 / 舵机控制         | ✅    | LEDC 控制器，/dev/pwm0              |
+| 3.3  | RTC 实时时钟 | 关机重启后时间不丢失（需 VBAT） | ✅    | 读写正常，断电保持需外接电池        |
+| 3.4  | 电源管理     | 至少一种低功耗模式              | ✅    | Light Sleep（PM_STANDBY），RAM 保持 |
+| 3.5  | 共享内存     | IPC 扩展验证                    | ✅    | SHM 读写验证通过                    |
 
 **Wi-Fi 连接测试：**
 
@@ -208,18 +178,18 @@ vendor/openvela-esp/
 
 <!-- TODO: 补充详细的测试数据表格 -->
 
-| 测试类别         | 测试项                       | 结果    | 备注                    |
-| ---------------- | ---------------------------- | ------- | ----------------------- |
-| 基础启动         | 内核启动、NSH Shell          | ✅ PASS | USB Serial/JTAG 控制台  |
-| GPIO             | LED 亮灭控制                 | ✅ PASS | GPIO48                  |
-| 多任务调度       | OSTest 全项目                | ✅ PASS | FIFO / RR / Sem / MQ 等 |
-| 文件系统         | LittleFS 挂载 + 读写         | ✅ PASS | 1MB SPI Flash 分区      |
-| 定时器           | /dev/timer0 精度             | ✅ PASS | 1s 间隔，误差 < 0.1ms   |
-| IPC              | Sem / MQ / SHM / CV / Barrier| ✅ PASS | 全部测试通过            |
-| Wi-Fi 网络       | scan / connect / DHCP / ping | ✅ PASS | ping 8.8.8.8 延迟正常   |
-| PWM              | 频率 / 占空比调节            | ✅ PASS | LEDC 通道               |
-| RTC              | 时间读写                     | ✅ PASS | 断电保持需 VBAT 电池    |
-| 电源管理         | Light Sleep 进入/唤醒        | ✅ PASS | RTC / GPIO / Wi-Fi 唤醒 |
+| 测试类别   | 测试项                        | 结果   | 备注                    |
+| ---------- | ----------------------------- | ------ | ----------------------- |
+| 基础启动   | 内核启动、NSH Shell           | ✅ PASS | USB Serial/JTAG 控制台  |
+| GPIO       | LED 亮灭控制                  | ✅ PASS | GPIO48                  |
+| 多任务调度 | OSTest 全项目                 | ✅ PASS | FIFO / RR / Sem / MQ 等 |
+| 文件系统   | LittleFS 挂载 + 读写          | ✅ PASS | 1MB SPI Flash 分区      |
+| 定时器     | /dev/timer0 精度              | ✅ PASS | 1s 间隔，误差 < 0.1ms   |
+| IPC        | Sem / MQ / SHM / CV / Barrier | ✅ PASS | 全部测试通过            |
+| Wi-Fi 网络 | scan / connect / DHCP / ping  | ✅ PASS | ping 8.8.8.8 延迟正常   |
+| PWM        | 频率 / 占空比调节             | ✅ PASS | LEDC 通道               |
+| RTC        | 时间读写                      | ✅ PASS | 断电保持需 VBAT 电池    |
+| 电源管理   | Light Sleep 进入/唤醒         | ✅ PASS | RTC / GPIO / Wi-Fi 唤醒 |
 
 ---
 
@@ -227,12 +197,12 @@ vendor/openvela-esp/
 
 <!-- TODO: 插入演示视频链接或嵌入 -->
 
-| 视频内容                 | 链接                    |
-| ------------------------ | ----------------------- |
-| 完整演示视频（全部阶段） | *待补充*                |
-| 阶段一：启动 + GPIO      | *待补充*                |
-| 阶段二：调度 + FS + IPC  | *待补充*                |
-| 阶段三：Wi-Fi + PWM + PM | *待补充*                |
+| 视频内容                 | 链接     |
+| ------------------------ | -------- |
+| 完整演示视频（全部阶段） | *待补充* |
+| 阶段一：启动 + GPIO      | *待补充* |
+| 阶段二：调度 + FS + IPC  | *待补充* |
+| 阶段三：Wi-Fi + PWM + PM | *待补充* |
 
 ---
 
