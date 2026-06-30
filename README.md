@@ -32,8 +32,8 @@ source /path/to/openvela/myenv/bin/activate
 | 配置     | 构建命令                                   | 用途                                                        |
 | -------- | ------------------------------------------ | ----------------------------------------------------------- |
 | **nsh**  | `./build.sh lichuang-esp32s3r8n8:nsh -j8`  | 最小 NSH shell 系统，用于串口调试                           |
-| **test** | `./build.sh lichuang-esp32s3r8n8:test -j8` | 全功能验证配置：OSTest + LittleFS + Timer + PWM + SHM + RTC |
-| **wifi** | `./build.sh lichuang-esp32s3r8n8:wifi -j8` | Station 模式 Wi-Fi + TCP/IP + DHCP + ping                   |
+| **test** | `./build.sh lichuang-esp32s3r8n8:test -j8` | 全功能验证配置：OSTest + LittleFS + Timer + PWM + SHM + RTC + PM (Light Sleep) |
+| **wifi** | `./build.sh lichuang-esp32s3r8n8:wifi -j8` | Station 模式 Wi-Fi + TCP/IP + DHCP + ping + PM (Light Sleep) |
 
 ### 烧录方法
 
@@ -190,6 +190,23 @@ nsh> ls /dev/rtc*
 ```
 
 > **注意**：ESP32-S3 RTC 备份域需 VBAT 引脚外接电池才能断电保持时间。板载无 VBAT 电池时，系统重启后时间会复位。
+
+#### PM 电源管理 (test / wifi 配置)
+
+启用 `CONFIG_PM` 后，系统 idle 时会自动进入 **Light Sleep**（轻度睡眠，PM_STANDBY），CPU 时钟关闭，RAM 保持。PM框架默认使用 Greedy Governor，系统空闲 10 秒后允许进入 Light Sleep。
+
+```bash
+# 查看 PM 状态
+nsh> cat /proc/pm/state0
+nsh> cat /proc/pm/wakelock0
+```
+
+系统启动日志可见 PM 初始化信息：
+```
+PM: deep sleep locked, light sleep enabled
+```
+
+> **注意**：Deep Sleep（PM_SLEEP）被锁定以防止无意进入，因为 ESP32-S3 deep sleep 退出后需硬件复位才能恢复。Light Sleep 完全可用，RAM 保持，支持 RTC 定时器、WiFi、GPIO 唤醒。
 
 ## 测试结果
 

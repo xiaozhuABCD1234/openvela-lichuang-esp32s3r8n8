@@ -89,6 +89,8 @@
 #include "esp32s3_board_sdmmc.h"
 #endif
 
+#include <nuttx/power/pm.h>
+
 #include "lichuang-esp32s3r8n8.h"
 
 /****************************************************************************
@@ -171,6 +173,17 @@ int esp32s3_bringup(void)
       syslog(LOG_ERR,
              "ERROR: Failed to Instantiate the RTC driver: %d\n", ret);
     }
+#endif
+
+#ifdef CONFIG_PM
+  /* Lock PM_SLEEP (deep sleep) to prevent the system from entering deep
+   * sleep.  ESP32-S3 deep sleep ends with while(1) and requires a reset
+   * to recover.  Light sleep (PM_STANDBY) is fully functional — CPU powers
+   * down, RAM retained, wakes via RTC timer.
+   */
+
+  pm_stay(PM_IDLE_DOMAIN, PM_SLEEP);
+  syslog(LOG_INFO, "PM: deep sleep locked, light sleep enabled\n");
 #endif
 
 #ifdef CONFIG_I2C_DRIVER
