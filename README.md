@@ -29,11 +29,11 @@ source /path/to/openvela/myenv/bin/activate
 
 ### 三种配置
 
-| 配置     | 构建命令                                   | 用途                                                  |
-| -------- | ------------------------------------------ | ----------------------------------------------------- |
-| **nsh**  | `./build.sh lichuang-esp32s3r8n8:nsh -j8`  | 最小 NSH shell 系统，用于串口调试                     |
-| **test** | `./build.sh lichuang-esp32s3r8n8:test -j8` | 全功能验证配置：OSTest + LittleFS + Timer + PWM + SHM |
-| **wifi** | `./build.sh lichuang-esp32s3r8n8:wifi -j8` | Station 模式 Wi-Fi + TCP/IP + DHCP + ping             |
+| 配置     | 构建命令                                   | 用途                                                        |
+| -------- | ------------------------------------------ | ----------------------------------------------------------- |
+| **nsh**  | `./build.sh lichuang-esp32s3r8n8:nsh -j8`  | 最小 NSH shell 系统，用于串口调试                           |
+| **test** | `./build.sh lichuang-esp32s3r8n8:test -j8` | 全功能验证配置：OSTest + LittleFS + Timer + PWM + SHM + RTC |
+| **wifi** | `./build.sh lichuang-esp32s3r8n8:wifi -j8` | Station 模式 Wi-Fi + TCP/IP + DHCP + ping                   |
 
 ### 烧录方法
 
@@ -176,6 +176,21 @@ nsh> ping 8.8.8.8
 nsh> pwm -p /dev/pwm0 -f 1000 -d 500
 ```
 
+#### RTC 实时时钟 (test 配置)
+
+```bash
+# 设置系统时间（格式：MMM DD HH:MM:SS YYYY）
+nsh> date -s "Jun 30 12:00:00 2026"
+
+# 查看当前时间
+nsh> date
+
+# RTC 设备节点
+nsh> ls /dev/rtc*
+```
+
+> **注意**：ESP32-S3 RTC 备份域需 VBAT 引脚外接电池才能断电保持时间。板载无 VBAT 电池时，系统重启后时间会复位。
+
 ## 测试结果
 
 详见 `docs/test-report.md`。
@@ -186,3 +201,4 @@ nsh> pwm -p /dev/pwm0 -f 1000 -d 500
 2. **SPIFLASH 自动挂载**：SPIFLASH MTD 分区在 bringup 中初始化为 LittleFS 并自动挂载。
 3. **Wi-Fi 需外部天线**：ESP32-S3 使用板载 PCB 天线或 IPEX 天线。
 4. **仅 USB 串口**：控制台通过 USB Serial/JTAG，非 UART 引脚。
+5. **RTC 断电保持需 VBAT 电池**：RTC 驱动功能完整（可设时间、走时准确），但重启后时间复位是硬件无 VBAT 电池所致。如接 3V 纽扣电池到 VBAT 引脚，断电能保持。
